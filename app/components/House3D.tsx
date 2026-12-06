@@ -20,18 +20,22 @@ function AnimatedShingle({side,row,col}:{side:number;row:number;col:number}){
  const tile=useRef<Group>(null);
  const angle=Math.atan(.92/1.5);
  const x=side*(.18+row*.25);
- const targetY=2.46-Math.abs(x)*(.92/1.5)+.11;
- const z=-1.12+col*.36;
- const delay=(row*7+col)*.045+(side===1?0:.12);
- useFrame(({clock})=>{
+ // Match the sloped roof surface, including the house's shared vertical offset.
+ const targetY=1.99+Math.abs(x)*(.92/1.5)+.09;
+ const z=-1.08+col*.36;
+ const sequence=row*7+col+(side===1?42:0);
+ const order=sequence/84;
+ useFrame(()=>{
    if(!tile.current)return;
-   const cycle=(clock.elapsedTime%9);
-   const t=Math.max(0,Math.min(1,(cycle-delay)/.65));
-   const eased=1-Math.pow(1-t,3);
-   tile.current.position.set(x,targetY-.72*(1-eased),z);
-   tile.current.scale.setScalar(.15+.85*eased);
+   // Scroll from the top to 460px installs the tiles one after another.
+   const scroll=typeof window!=="undefined"?window.scrollY:0;
+   const progress=Math.max(0,Math.min(1,scroll/460));
+   const local=Math.max(0,Math.min(1,(progress-order*.82)/.18));
+   const eased=1-Math.pow(1-local,3);
+   tile.current.position.set(x,targetY+.92*(1-eased),z);
+   tile.current.scale.setScalar(.94+.06*eased);
  });
- return <group ref={tile} position={[x,targetY-.72,z]} rotation={[0,0,side*angle]}>
+ return <group ref={tile} position={[x,targetY+.92,z]} rotation={[0,0,-side*angle]}>
    <mesh castShadow receiveShadow>
      <boxGeometry args={[.28,.045,.34]}/>
      <meshStandardMaterial color={(row+col)%3===0?"#41453f":"#30342f"} roughness={.82}/>
@@ -44,11 +48,8 @@ function RoofInstallation(){
    tiles.push(<AnimatedShingle key={side+"-"+row+"-"+col} side={side} row={row} col={col}/>);
  return <group>{tiles}</group>;
 }
-
 function Model(){
- const group=useRef<Group>(null);
- useFrame(({clock})=>{if(group.current)group.current.rotation.y=Math.sin(clock.elapsedTime*.22)*.11;});
- return <group ref={group} position={[0,-.55,0]}>
+ return <group>
    {/* Main house walls */}
    <mesh castShadow receiveShadow position={[0,.76,0]}>
      <boxGeometry args={[3,1.52,2.5]}/>
@@ -110,11 +111,11 @@ export default function House3D(){
    <Canvas shadows camera={{position:[4.7,3.1,6.2],fov:36}}>
      <ambientLight intensity={1.25}/>
      <directionalLight position={[4,7,5]} intensity={2.3} castShadow shadow-mapSize={[1024,1024]}/>
-     <Model/><RoofInstallation/>
+     <group position={[0,-.55,0]}><Model/><RoofInstallation/></group>
      <ContactShadows position={[0,-.56,0]} opacity={.42} scale={7} blur={2.6}/>
      <Environment preset="city"/>
      <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={.8} maxPolarAngle={1.55}/>
    </Canvas>
-   <span>3D ROOF INSTALLATION · DRAG TO EXPLORE</span>
+   <span>SCROLL TO INSTALL THE ROOF · DRAG TO EXPLORE</span>
  </div>;
 }
