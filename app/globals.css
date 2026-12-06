@@ -63,3 +63,8 @@ h1,h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-3px}h1{font
 @keyframes contentReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.hero-no3d{grid-template-columns:1fr}.hero-photo{min-height:330px}.google-reviews{padding:70px 5%}.google-heading{display:block}.google-mark{display:inline-flex;margin-top:15px}.google-review-empty{padding:28px 18px}.contact-section{padding:70px 5%;grid-template-columns:1fr;gap:30px}.contact-card{padding:19px}.form-grid{grid-template-columns:1fr}.roof-popup{grid-template-columns:1fr;max-width:420px}.popup-worker{min-height:145px;flex-direction:row;gap:14px}.worker-emoji{font-size:76px}.worker-speech{top:12px;left:12px}.popup-content{padding:27px 23px}.popup-content h2{font-size:26px}.popup-worker:after{height:17%}}
 @media(prefers-reduced-motion:reduce){.roof-popup,.worker-emoji,.worker-speech,.popup-content{animation:none!important}}
+
+
+.worker-arms{position:absolute;z-index:2;left:0;right:0;top:47%;display:flex;justify-content:space-between;padding:0 12%;font-size:27px;opacity:0;animation:rooferHands .8s .85s ease forwards}
+@keyframes rooferHands{0%{opacity:0;transform:translateY(35px) scale(.7)}65%{opacity:1;transform:translateY(-8px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.worker-arms{animation:none;opacity:1}}
