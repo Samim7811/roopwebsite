@@ -68,3 +68,7 @@ h1,h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-3px}h1{font
 .worker-arms{position:absolute;z-index:2;left:0;right:0;top:47%;display:flex;justify-content:space-between;padding:0 12%;font-size:27px;opacity:0;animation:rooferHands .8s .85s ease forwards}
 @keyframes rooferHands{0%{opacity:0;transform:translateY(35px) scale(.7)}65%{opacity:1;transform:translateY(-8px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.worker-arms{animation:none;opacity:1}}
+
+.service-card-clickable{cursor:pointer}
+.service-card-clickable:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.service-card-clickable>a{pointer-events:none}
