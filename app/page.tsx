@@ -1,5 +1,5 @@
 "use client";
-import { useEffect,useState } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowUpRight, ShieldCheck, Menu, X, Phone, CheckCircle2, ChevronDown, Hammer, House, Search, CloudLightning, Star, MapPin, Clock3, BadgeCheck, Send } from "lucide-react";
 
@@ -18,7 +18,6 @@ export default function Home(){
  const [popupDismissed,setPopupDismissed]=useState(false);
  const [form,setForm]=useState({name:"",email:"",phone:"",zip_code:"",service:"Roof inspection",message:""});
  const [status,setStatus]=useState("");
- useEffect(()=>{if(popupDismissed)return;const timer=window.setTimeout(()=>setPopup(true),1800);return()=>window.clearTimeout(timer);},[popupDismissed]);
  async function submit(e:FormEvent){e.preventDefault();setStatus("sending");try{const res=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});const data=await res.json();if(!res.ok)throw new Error(data.error||"Could not send request");setStatus("sent");}catch(err){setStatus(err instanceof Error?err.message:"Something went wrong. Please try again.");}}
  return <main>
   <div className="topbar"><span>ROOFING BUILT AROUND WHAT MATTERS</span><a href="tel:+18005557663"><Phone size={13}/> (800) 555-ROOF</a></div>
@@ -41,9 +40,6 @@ export default function Home(){
 
   <footer className="footer"><div className="footer-main"><a className="brand-name" href="#">ROOFING PRO</a><p>Roofing built around what matters most: your home, your people and your peace of mind.</p><a className="btn btn-orange" href="#contact">REQUEST AN INSPECTION ↗</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ROOFING PRO · DEMO WEBSITE</span><span>PRIVACY · TERMS · ACCESSIBILITY</span><span>CRAFT · CARE · CONFIDENCE</span></div></footer>
 
-  {popup&&<div className="roof-popup-backdrop" role="dialog" aria-modal="true" aria-label="Free roof inspection offer"><div className="roof-popup"><button className="popup-close" onClick={()=>{setPopup(false);setPopupDismissed(true);}} aria-label="Close popup"><X/></button><div className="popup-worker" aria-hidden="true"><div className="worker-speech">Need a roof check?</div><div className="worker-emoji">👷</div><div className="worker-arms"><span>🤲</span><span>🤲</span></div><div className="worker-caption">YOUR ROOFING PRO · HERE TO HELP</div></div><div className="popup-content"><span className="popup-kicker">A LITTLE HELP FROM THE ROOFING CREW</span><h2>Let’s keep your home <em>covered.</em></h2><p>Book a free roof inspection request. We’ll help you understand what your roof needs.</p><a className="btn btn-orange" href="#contact" onClick={()=>{setPopup(false);setPopupDismissed(true);}}>REQUEST FREE INSPECTION <ArrowUpRight size={16}/></a><small>NO PRESSURE · JUST HONEST ROOFING ADVICE</small></div></div></div>}
-
-  {contactPopup&&<div className="contact-modal-backdrop" role="dialog" aria-modal="true" aria-label="Request roofing service" onClick={e=>{if(e.target===e.currentTarget)setContactPopup(false);}}><div className="contact-modal"><button className="popup-close" onClick={()=>setContactPopup(false)} aria-label="Close contact form"><X/></button><div className="contact-modal-head"><span className="eyebrow"><i/> FREE ROOFING CONSULTATION</span><h2>Let’s talk about <em>your roof.</em></h2><p>Share a few details and our team will contact you to arrange the next step.</p></div><form onSubmit={submit} className="lead-form"><div className="form-grid"><input required placeholder="Your name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/><input required type="email" placeholder="Email address" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/><input placeholder="Phone number" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/><input placeholder="ZIP code" value={form.zip_code} onChange={e=>setForm({...form,zip_code:e.target.value})}/></div><select value={form.service} onChange={e=>setForm({...form,service:e.target.value})}><option>Roof inspection</option><option>Roof Replacement</option><option>Roof Repair</option><option>Roof Inspections</option><option>Storm Damage</option></select><textarea placeholder="Tell us a little about your project (optional)" value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/><button className="btn btn-orange" disabled={status==="sending"}>{status==="sending"?"SENDING…":"REQUEST A CALLBACK"} <Send size={15}/></button>{status==="sent"&&<p className="form-success">Thank you! Your request has been received.</p>}{status&&status!=="sent"&&status!=="sending"&&<p className="form-error">{status}</p>}</form></div></div>}
 
  </main>;
 }
