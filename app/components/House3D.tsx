@@ -27,9 +27,9 @@ function AnimatedShingle({side,row,col}:{side:number;row:number;col:number}){
  const order=sequence/84;
  useFrame(()=>{
    if(!tile.current)return;
-   // Scroll from the top to 460px installs the tiles one after another.
+   // A short page scroll installs the tiles one after another.
    const scroll=typeof window!=="undefined"?window.scrollY:0;
-   const progress=Math.max(0,Math.min(1,scroll/460));
+   const progress=Math.max(0,Math.min(1,scroll/180));
    const local=Math.max(0,Math.min(1,(progress-order*.82)/.18));
    const eased=1-Math.pow(1-local,3);
    tile.current.position.set(x,targetY+.92*(1-eased),z);
