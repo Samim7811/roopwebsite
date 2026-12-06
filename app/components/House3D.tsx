@@ -15,6 +15,36 @@ function Gable({z}:{z:number}) {
   </mesh>;
 }
 
+
+function AnimatedShingle({side,row,col}:{side:number;row:number;col:number}){
+ const tile=useRef<Group>(null);
+ const angle=Math.atan(.92/1.5);
+ const x=side*(.18+row*.25);
+ const targetY=2.46-Math.abs(x)*(.92/1.5)+.11;
+ const z=-1.12+col*.36;
+ const delay=(row*7+col)*.045+(side===1?0:.12);
+ useFrame(({clock})=>{
+   if(!tile.current)return;
+   const cycle=(clock.elapsedTime%9);
+   const t=Math.max(0,Math.min(1,(cycle-delay)/.65));
+   const eased=1-Math.pow(1-t,3);
+   tile.current.position.set(x,targetY-.72*(1-eased),z);
+   tile.current.scale.setScalar(.15+.85*eased);
+ });
+ return <group ref={tile} position={[x,targetY-.72,z]} rotation={[0,0,side*angle]}>
+   <mesh castShadow receiveShadow>
+     <boxGeometry args={[.28,.045,.34]}/>
+     <meshStandardMaterial color={(row+col)%3===0?"#41453f":"#30342f"} roughness={.82}/>
+   </mesh>
+ </group>;
+}
+function RoofInstallation(){
+ const tiles=[];
+ for(const side of [-1,1])for(let row=0;row<6;row++)for(let col=0;col<7;col++)
+   tiles.push(<AnimatedShingle key={side+"-"+row+"-"+col} side={side} row={row} col={col}/>);
+ return <group>{tiles}</group>;
+}
+
 function Model(){
  const group=useRef<Group>(null);
  useFrame(({clock})=>{if(group.current)group.current.rotation.y=Math.sin(clock.elapsedTime*.22)*.11;});
@@ -80,11 +110,11 @@ export default function House3D(){
    <Canvas shadows camera={{position:[4.7,3.1,6.2],fov:36}}>
      <ambientLight intensity={1.25}/>
      <directionalLight position={[4,7,5]} intensity={2.3} castShadow shadow-mapSize={[1024,1024]}/>
-     <Model/>
+     <Model/><RoofInstallation/>
      <ContactShadows position={[0,-.56,0]} opacity={.42} scale={7} blur={2.6}/>
      <Environment preset="city"/>
      <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={.8} maxPolarAngle={1.55}/>
    </Canvas>
-   <span>DRAG TO EXPLORE</span>
+   <span>3D ROOF INSTALLATION · DRAG TO EXPLORE</span>
  </div>;
 }
