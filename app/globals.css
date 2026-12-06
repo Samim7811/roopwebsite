@@ -84,3 +84,9 @@ h1,h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-3px}h1{font
 .contact-modal-head p{font-size:12px;line-height:1.7;color:#686960}
 .contact-modal .lead-form input,.contact-modal .lead-form select,.contact-modal .lead-form textarea{background:#fff}
 @media(max-width:640px){.contact-modal{padding:23px 18px}.contact-modal-head h2{font-size:27px}.contact-modal .form-grid{grid-template-columns:1fr}}
+
+
+.hero-video{overflow:hidden;background:#171813}
+.hero-video-element{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-video:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10110f55,transparent 62%);pointer-events:none}
+.hero-video .hero-photo-label,.hero-video .hero-photo-caption{z-index:1}
