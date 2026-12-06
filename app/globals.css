@@ -72,3 +72,15 @@ h1,h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-3px}h1{font
 .service-card-clickable{cursor:pointer}
 .service-card-clickable:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 .service-card-clickable>a{pointer-events:none}
+
+
+.contact-modal-backdrop{position:fixed;inset:0;z-index:1100;background:#080907c9;display:flex;align-items:center;justify-content:center;padding:18px;animation:popupFade .22s ease}
+.contact-modal{position:relative;width:min(620px,100%);max-height:92vh;overflow:auto;background:#f2eee5;color:#191a16;padding:34px;box-shadow:0 28px 90px #0009;animation:popupRise .35s ease both}
+.contact-modal .popup-close{position:sticky;float:right;top:0;margin:-18px -18px 0 10px}
+.contact-modal-head{padding-right:18px;margin-bottom:22px}
+.contact-modal-head .eyebrow{color:#666}
+.contact-modal-head h2{font:700 32px/1.12 Manrope;letter-spacing:-1.5px;margin:14px 0}
+.contact-modal-head h2 em{color:var(--orange);font-style:normal}
+.contact-modal-head p{font-size:12px;line-height:1.7;color:#686960}
+.contact-modal .lead-form input,.contact-modal .lead-form select,.contact-modal .lead-form textarea{background:#fff}
+@media(max-width:640px){.contact-modal{padding:23px 18px}.contact-modal-head h2{font-size:27px}.contact-modal .form-grid{grid-template-columns:1fr}}
